@@ -168,15 +168,23 @@ Lance **une commande à la fois** et attends la fin de chacune.
    ```bash
    docker compose exec -T trainer python -m src.models.train --model baseline_cnn --epochs-scale 0.25
    ```
-3. Exporter le modèle 1 en ONNX et l'enregistrer dans le Registry :
+3. Évaluer le modèle 1 sur le jeu de test. Les métriques de test et la matrice de confusion s'ajoutent au même run :
+   ```bash
+   docker compose exec -T trainer python -m src.models.evaluate
+   ```
+4. Exporter le modèle 1 en ONNX et l'enregistrer dans le Registry :
    ```bash
    docker compose exec -T trainer python -m src.models.export
    ```
-4. Entraîner le modèle 2, MobileNetV3 en transfer learning :
+5. Entraîner le modèle 2, MobileNetV3 en transfer learning :
    ```bash
    docker compose exec -T trainer python -m src.models.train --model mobilenet_v3_small --epochs-scale 0.25
    ```
-5. Exporter le modèle 2 et l'enregistrer :
+6. Évaluer le modèle 2 :
+   ```bash
+   docker compose exec -T trainer python -m src.models.evaluate
+   ```
+7. Exporter le modèle 2 et l'enregistrer. Il ne passe en production que s'il est meilleur que le modèle 1 :
    ```bash
    docker compose exec -T trainer python -m src.models.export
    ```
